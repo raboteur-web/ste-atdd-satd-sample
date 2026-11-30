@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance-tests:
+    name: Build and tests (ATDD)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Run the acceptance tests and the tool tests
+        run: dotnet test SteAtddSatd.slnx --configuration Release
+
+  ste-lint:
+    name: STE lint of the specifications
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Check the Gherkin scenarios
+        run: dotnet run --project tools/SteLint --configuration Release -- --dictionary ste/dictionary.json specs
+
+  satd-scan:
+    name: SATD scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Find declared and undeclared debt
+        run: dotnet run --project tools/SatdScan --configuration Release -- --specs specs src tests tools

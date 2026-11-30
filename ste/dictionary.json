@@ -1,0 +1,46 @@
+{
+  "$comment": "Minimal project dictionary, written for this sample. It is NOT the ASD-STE100 dictionary, which is licensed by ASD.",
+  "maxWords": 20,
+  "forbiddenWords": {
+    "handle": "Use a precise verb: accept, reject, refresh or write.",
+    "manage": "Use a precise verb: create, change, delete or keep.",
+    "process": "Use a precise verb: read, calculate, send or save.",
+    "deal": "Use a precise verb that gives the result.",
+    "support": "Say what the system does.",
+    "perform": "Use the verb of the action.",
+    "ensure": "Say what the system does.",
+    "properly": "Give the expected result.",
+    "correctly": "Give the expected result.",
+    "appropriate": "Give the exact value.",
+    "gracefully": "Give the expected result.",
+    "etc": "Write the full list."
+  },
+  "ambiguousWords": {
+    "should": "Use 'must' for a rule, or write the action.",
+    "may": "Use 'can' for a possibility, or 'must' for a rule.",
+    "might": "Use 'can' for a possibility, or 'must' for a rule.",
+    "could": "Use 'can' for a possibility, or 'must' for a rule.",
+    "would": "Write the action in the present tense.",
+    "some": "Give the number.",
+    "several": "Give the number.",
+    "various": "Give the list.",
+    "many": "Give the number.",
+    "few": "Give the number.",
+    "quickly": "Give the time limit.",
+    "fast": "Give the time limit.",
+    "soon": "Give the time limit.",
+    "later": "Give the time or the event.",
+    "it": "Repeat the noun.",
+    "they": "Repeat the noun.",
+    "them": "Repeat the noun."
+  },
+  "stateAdjectives": {
+    "$comment": "Words that end in -ed but that this project uses only as adjectives (one word, one meaning, one category).",
+    "words": ["expired", "revoked", "locked", "disabled"]
+  },
+  "irregularParticiples": [
+    "sent", "written", "given", "taken", "made", "done", "shown", "known", "seen", "found",
+    "kept", "held", "read", "set", "put", "built", "sold", "told", "paid", "left", "lost",
+    "begun", "broken", "chosen", "driven", "forgotten", "hidden", "stolen", "thrown", "got", "gotten"
+  ]
+}
