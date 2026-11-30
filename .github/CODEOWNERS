@@ -1,0 +1,9 @@
+# Second lock, in addition to the spec-lock workflow.
+# Replace the placeholder with a real team, then enable
+# "Require review from Code Owners" in the branch protection of main.
+#
+# /specs/                                       @your-org/spec-owners
+# /ste/                                         @your-org/spec-owners
+# /tests/TokenGateway.AcceptanceTests/Scenarios/ @your-org/spec-owners
+# /tests/TokenGateway.AcceptanceTests/Dsl/       @your-org/spec-owners
+# /.github/                                     @your-org/spec-owners

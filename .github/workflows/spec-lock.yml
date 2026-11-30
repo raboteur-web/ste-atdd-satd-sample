@@ -1,0 +1,49 @@
+name: spec-lock
+
+# The agent must not change the specifications or the DSL.
+# This job fails when a pull request changes a protected path without the "spec-approved" label.
+# Make this check required in the branch protection of main.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-lock:
+    name: Human approval of specs and DSL
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check the protected paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'spec-approved') }}
+        run: |
+          set -euo pipefail
+          protected='^(specs/|ste/|tests/TokenGateway\.AcceptanceTests/(Scenarios|Dsl)/|\.github/|AGENTS\.md$)'
+          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -E "$protected" || true)
+
+          if [ -z "$changed" ]; then
+            echo "No protected file changed."
+            exit 0
+          fi
+
+          echo "Protected files changed:"
+          echo "$changed" | sed 's/^/  - /'
+
+          if [ "$APPROVED" = "true" ]; then
+            echo "The 'spec-approved' label is present: a human approved the change."
+            exit 0
+          fi
+
+          while IFS= read -r file; do
+            echo "::error file=$file,title=spec-lock::This file is a specification or the DSL. A human must approve the change with the 'spec-approved' label."
+          done <<< "$changed"
+          exit 1
