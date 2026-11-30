@@ -22,5 +22,5 @@ Feature: Token validation
 
   Scenario: AC-13 Issue a token for 15 minutes
     When the user asks for a token
-    Then the system gives a token to the user
+    Then the system returns a token to the user
     And the token expires after 15 minutes
